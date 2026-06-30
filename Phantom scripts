@@ -1,0 +1,145 @@
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local localPlayer = Players.LocalPlayer
+
+-- GUI Base
+local PhantomUI = Instance.new("ScreenGui", CoreGui:FindFirstChild("RobloxGui") or localPlayer:WaitForChild("PlayerGui"))
+PhantomUI.Name = "BypassHubAnimated"
+PhantomUI.ResetOnSpawn = false
+
+-- Main Frame
+local MainFrame = Instance.new("Frame", PhantomUI)
+MainFrame.Size = UDim2.new(0, 260, 0, 150)
+-- Starting position for animation (thoda niche)
+MainFrame.Position = UDim2.new(0.5, -130, 0.6, -75)
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+MainFrame.ClipsDescendants = true
+MainFrame.BackgroundTransparency = 1 -- Start hidden for fade-in
+
+local MainCorner = Instance.new("UICorner", MainFrame)
+MainCorner.CornerRadius = UDim.new(0, 15)
+
+local MainStroke = Instance.new("UIStroke", MainFrame)
+MainStroke.Color = Color3.fromRGB(138, 43, 226)
+MainStroke.Transparency = 1
+
+-- Header Text
+local HeaderText = Instance.new("TextLabel", MainFrame)
+HeaderText.Size = UDim2.new(1, 0, 0, 45)
+HeaderText.BackgroundTransparency = 1
+HeaderText.Text = "VIP BYPASS SYSTEM"
+HeaderText.TextColor3 = Color3.fromRGB(138, 43, 226)
+HeaderText.Font = Enum.Font.GothamBold
+HeaderText.TextSize = 14
+HeaderText.TextTransparency = 1
+
+-- Toggle Button (P)
+local ToggleButton = Instance.new("TextButton", PhantomUI)
+ToggleButton.Size = UDim2.new(0, 45, 0, 45)
+ToggleButton.Position = UDim2.new(0, 20, 0, 20)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+ToggleButton.Text = "P"
+ToggleButton.TextColor3 = Color3.fromRGB(138, 43, 226)
+ToggleButton.Font = Enum.Font.GothamBold
+ToggleButton.TextSize = 20
+Instance.new("UICorner", ToggleButton).CornerRadius = UDim.new(1, 0)
+local ToggleStroke = Instance.new("UIStroke", ToggleButton)
+ToggleStroke.Color = Color3.fromRGB(138, 43, 226)
+
+-- Button: Remove VIP / Delete KillPart
+local RemoveVipBtn = Instance.new("TextButton", MainFrame)
+RemoveVipBtn.Size = UDim2.new(0.85, 0, 0, 45)
+RemoveVipBtn.Position = UDim2.new(0.075, 0, 0.4, 5)
+RemoveVipBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+RemoveVipBtn.Text = "REMOVE VIP / KILLPART"
+RemoveVipBtn.TextColor3 = Color3.fromRGB(255, 60, 60)
+RemoveVipBtn.Font = Enum.Font.GothamMedium
+RemoveVipBtn.TextSize = 12
+RemoveVipBtn.TextTransparency = 1
+Instance.new("UICorner", RemoveVipBtn).CornerRadius = UDim.new(0, 10)
+local ButtonStroke = Instance.new("UIStroke", RemoveVipBtn)
+ButtonStroke.Color = Color3.fromRGB(60, 60, 60)
+ButtonStroke.Transparency = 1
+
+-- --- ANIMATION FUNCTIONS ---
+
+-- 1. Entrance Animation (Slide up & Fade in)
+local function IntroAnimation()
+    MainFrame.Visible = true
+    TweenService:Create(MainFrame, TweenInfo.new(0.6, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -130, 0.5, -75)}):Play()
+    TweenService:Create(MainFrame, TweenInfo.new(0.4), {BackgroundTransparency = 0}):Play()
+    TweenService:Create(MainStroke, TweenInfo.new(0.4), {Transparency = 0}):Play()
+    TweenService:Create(HeaderText, TweenInfo.new(0.4), {TextTransparency = 0}):Play()
+    TweenService:Create(RemoveVipBtn, TweenInfo.new(0.4), {TextTransparency = 0}):Play()
+    TweenService:Create(ButtonStroke, TweenInfo.new(0.4), {Transparency = 0}):Play()
+end
+
+-- Run intro on execute
+task.spawn(IntroAnimation)
+
+-- 2. Toggle Smooth Open/Close Animation
+local isUiVisible = true
+ToggleButton.MouseButton1Click:Connect(function()
+    if isUiVisible then
+        -- Close (Slide down and fade out)
+        TweenService:Create(MainFrame, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Position = UDim2.new(0.5, -130, 0.55, -75)}):Play()
+        TweenService:Create(MainFrame, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play()
+        TweenService:Create(MainStroke, TweenInfo.new(0.3), {Transparency = 1}):Play()
+        TweenService:Create(HeaderText, TweenInfo.new(0.3), {TextTransparency = 1}):Play()
+        TweenService:Create(RemoveVipBtn, TweenInfo.new(0.3), {TextTransparency = 1}):Play()
+        TweenService:Create(ButtonStroke, TweenInfo.new(0.3), {Transparency = 1}):Play()
+        task.wait(0.3)
+        MainFrame.Visible = false
+    else
+        -- Open (Slide up and fade in)
+        MainFrame.Visible = true
+        TweenService:Create(MainFrame, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -130, 0.5, -75)}):Play()
+        TweenService:Create(MainFrame, TweenInfo.new(0.3), {BackgroundTransparency = 0}):Play()
+        TweenService:Create(MainStroke, TweenInfo.new(0.3), {Transparency = 0}):Play()
+        TweenService:Create(HeaderText, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+        TweenService:Create(RemoveVipBtn, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+        TweenService:Create(ButtonStroke, TweenInfo.new(0.3), {Transparency = 0}):Play()
+    end
+    isUiVisible = not isUiVisible
+end)
+
+-- Button Logic with Click Animation
+RemoveVipBtn.MouseButton1Click:Connect(function()
+    -- Smooth Click Feedback Color Change
+    TweenService:Create(RemoveVipBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(45, 45, 45)}):Play()
+    
+    local killPart = workspace:FindFirstChild("KillPart")
+    if killPart then
+        killPart:Destroy()
+        
+        RemoveVipBtn.Text = "VIP PART REMOVED! ✅"
+        TweenService:Create(RemoveVipBtn, TweenInfo.new(0.3), {TextColor3 = Color3.fromRGB(50, 205, 50)}):Play()
+        TweenService:Create(ButtonStroke, TweenInfo.new(0.3), {Color = Color3.fromRGB(50, 205, 50)}):Play()
+    else
+        RemoveVipBtn.Text = "PART NOT FOUND / ALREADY DELETED"
+        TweenService:Create(RemoveVipBtn, TweenInfo.new(0.3), {TextColor3 = Color3.fromRGB(255, 165, 0)}):Play()
+        TweenService:Create(ButtonStroke, TweenInfo.new(0.3), {Color = Color3.fromRGB(255, 165, 0)}):Play()
+    end
+    
+    -- 2 second baad smooth reset animation
+    task.wait(2)
+    TweenService:Create(RemoveVipBtn, TweenInfo.new(0.3), {BackgroundColor3 = Color3.fromRGB(30, 30, 30), TextColor3 = Color3.fromRGB(255, 60, 60)}):Play()
+    TweenService:Create(ButtonStroke, TweenInfo.new(0.3), {Color = Color3.fromRGB(60, 60, 60)}):Play()
+    RemoveVipBtn.Text = "REMOVE VIP / KILLPART"
+end)
+
+-- Smooth Dragging System
+local function MakeDraggable(obj)
+    local drag, startPos, inputStart
+    obj.InputBegan:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseButton1 then drag = true; startPos = obj.Position; inputStart = i.Position end end)
+    UserInputService.InputChanged:Connect(function(i) if drag and i.UserInputType == Enum.UserInputType.MouseMovement then 
+        local targetPos = startPos + UDim2.new(0, i.Position.X - inputStart.X, 0, i.Position.Y - inputStart.Y)
+        -- Smooth Dragging Tween
+        TweenService:Create(obj, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = targetPos}):Play()
+    end end)
+    UserInputService.InputEnded:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseButton1 then drag = false end end)
+end
+MakeDraggable(MainFrame)
+MakeDraggable(ToggleButton)
